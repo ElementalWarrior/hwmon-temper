@@ -1,3 +1,4 @@
+#include <linux/version.h>
 #include <linux/debugfs.h>
 #include <linux/hid.h>
 #include <linux/hwmon.h>
@@ -5,7 +6,16 @@
 #include <linux/jiffies.h>
 #include <linux/module.h>
 #include <linux/spinlock.h>
+
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 12, 0)
+/*
+ * Linux kernel 6.12 moved unaligned.h from
+ * asm/unaligned.h to linux/unaligned.h
+ */
+#include <linux/unaligned.h>
+#else
 #include <asm/unaligned.h>
+#endif
 
 
 /*
