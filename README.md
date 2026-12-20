@@ -51,6 +51,32 @@ Without the below, you will have to install the module every time you reboot you
 echo "temper" | sudo tee /etc/modules-load.d/temper.conf
 ```
 
+## Building and Installing with DKMS
+
+This repository also supports building and installing using Dynamic Kernel Module Support (DKMS). DKMS is a system for generation kernel modules from out-of-tree kernel sources. It can be used to install/uninstall kernel modules, and the module will be automatically rebuilt from source when the kernel is upgraded (for example using your package manager). This driver can be installed via hwmon as following.
+
+1. Install DKMS and other required tools
+
+    * for Debian-based system
+
+    ```shell
+    sudo apt install linux-headers-generic build-essential dkms
+    ```
+
+2. Add the drivers to DKMS. This will copy the source to a system directory so that it can be used to rebuild the module on kernel upgrades.
+
+    ```shell
+    sudo dkms add .
+    ```
+
+3. Build and install the driver.
+
+    ```shell
+    sudo dkms install -m hwmon-temper -v 0.1
+    ```
+
+Temper can now be plugged in or re-plugged for it to be detected.
+
 ## See Also
 
 There are a couple other repos to reference that do similar to this kernel module, but in user space.
